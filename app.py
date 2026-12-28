@@ -64,7 +64,7 @@ def register():
             flash("Email already registered.")
     return render_template("register.html")
 
-@app.route("/login", methods=["GET","POST"])
+@app.route("/signin", methods=["GET","POST"])
 def login():
     if request.method == "POST":
         email = request.form["email"].strip().lower()
@@ -76,7 +76,7 @@ def login():
             session["user_email"] = u["email"]
             return redirect(url_for("dashboard"))
         flash("Invalid credentials.")
-    return render_template("login.html")
+    return render_template("signin.html")
 
 @app.route("/logout")
 def logout():
@@ -101,7 +101,7 @@ def contact():
 # ---------- dashboard ----------
 @app.route("/dashboard")
 def dashboard():
-    if not current_user(): return redirect(url_for("login"))
+    if not current_user(): return redirect(url_for("signin"))
     con = db()
     uid = con.execute("SELECT id FROM users WHERE email=?",(current_user(),)).fetchone()["id"]
     urls = con.execute("SELECT * FROM urls WHERE user_id=?",(uid,)).fetchall()
